@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Virtual Fitting Room</title>
+<style>
+:root{color-scheme:dark;--bg:#111114;--panel:#1b1b20;--muted:#b4b0b8;--line:#393840;--gold:#d8b58b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#44372c 0,#171619 40%,#101012 80%);color:#f7f3ed;font:15px/1.5 system-ui,sans-serif}
+header{text-align:center;padding:30px 16px 18px}.eyebrow{font-size:11px;letter-spacing:.2em;color:var(--gold);font-weight:800}h1{font-size:clamp(28px,5vw,43px);margin:7px 0}header p{color:var(--muted);margin:0}
+main{max-width:1160px;margin:auto;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:#1b1b20ed;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 20px 55px #0005}
+h2{font-size:18px;margin:0 0 14px}.section{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:18px}.section:last-child{border:0;margin:0;padding:0}
+label{display:block;font-weight:650;margin:0 0 7px}select{width:100%;padding:11px;background:#111115;color:#fff;border:1px solid #494750;border-radius:10px;font:inherit}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.wide{grid-column:1/-1}
+.drop{min-height:180px;border:1px dashed #716a66;border-radius:14px;background:#111115;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;cursor:pointer;overflow:hidden;color:var(--muted)}
+.drop img{display:none;max-width:100%;max-height:300px;object-fit:contain}.drop input{display:none}
+button{border:0;border-radius:11px;padding:13px 16px;font-weight:750;cursor:pointer}.primary{background:var(--gold);color:#1b140d;flex:1}.secondary{background:#303038;color:#fff;border:1px solid #4b4a52}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.result{width:100%;max-height:720px;object-fit:contain;background:#101012;border:1px solid var(--line);border-radius:14px;display:none}
+.placeholder{min-height:230px;display:grid;place-items:center;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px;padding:20px}
+.status{min-height:24px;color:#e9c99e;font-size:13px;margin-top:10px;overflow-wrap:anywhere}.small{font-size:12px;color:var(--muted)}.notice{font-size:12px;color:var(--muted);margin:12px 0 0}
+footer{text-align:center;color:#8e8a91;padding:18px;font-size:12px}
+@media(max-width:800px){main{grid-template-columns:1fr;padding:12px}.panel{padding:16px}}@media(max-width:430px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">STUDIO PROJEKTOWANIA MODY AI</div><h1>AI Virtual Fitting Room</h1><p>Dodaj zdjęcie, wybierz stylizację i wygeneruj wirtualną przymiarkę.</p></header>
+<main>
+<section class="panel">
+ <div class="section"><h2>01 · Zdjęcie referencyjne</h2>
+  <label class="drop" for="photo"><span id="dropText">＋ Wybierz zdjęcie<br><small>JPG · PNG · WEBP · maks. 15 MB</small></span><img id="preview" alt="Podgląd zdjęcia"></label>
+  <input id="photo" type="file" accept="image/jpeg,image/png,image/webp"><p class="small">Zdjęcie jest wysyłane do skonfigurowanego silnika AI wyłącznie po kliknięciu „Generuj przymiarkę”.</p>
+ </div>
+ <div class="section"><h2>02 · Parametry stroju</h2><div class="grid">
+  <div><label>Kolekcja</label><select id="collection"><option>Strój wieczorowy</option><option>Kostium Lary Croft</option><option>Luksusowa bielizna damska</option><option>Casual</option><option>Sport</option></select></div>
+  <div><label>Fason</label><select id="cut"><option>Sukienka</option><option>Kostium</option><option>Body</option><option>Gorset</option><option>Kombinezon</option><option>Komplet</option><option>Top i legginsy</option></select></div>
+  <div><label>Kolor</label><select id="color"><option>Biszkoptowy</option><option>Czarny</option><option>Beżowy</option><option>Biały</option><option>Bordowy</option><option>Czerwony</option><option>Złoty</option><option>Srebrny</option><option>Czekoladowy</option><option>Granatowy</option></select></div>
+  <div><label>Materiał</label><select id="material"><option>Satyna</option><option>Koronka</option><option>Aksamit</option><option>Skóra ekologiczna</option><option>Prążkowana dzianina</option><option>Elastyczna tkanina</option><option>Tiul</option></select></div>
+  <div><label>Dekolt</label><select id="neck"><option>V</option><option>Okrągły</option><option>Hiszpański</option><option>Serce</option><option>Zabudowany</option></select></div>
+  <div><label>Rękawy</label><select id="sleeves"><option>Bez rękawów</option><option>Krótkie</option><option>Długie</option><option>Przezroczyste</option></select></div>
+  <div><label>Dopasowanie</label><select id="fit"><option>Dopasowany</option><option>Klasyczny</option><option>Luźniejszy</option></select></div>
+  <div><label>Długość</label><select id="length"><option>Mini</option><option>Do kolan</option><option>Midi</option><option>Maxi</option></select></div>
+  <div><label>Widok</label><select id="view"><option>Przód</option><option>Trzy czwarte</option><option>Bok</option><option>Tył</option><option>Pełna sylwetka</option></select></div>
+  <div><label>Tło</label><select id="background"><option>Zachowaj oryginalne</option><option>Czarne studio</option><option>Neutralne studio</option></select></div>
+  <div class="wide"><label>Jakość generowania</label><select id="quality"><option value="high">Wysoka</option><option value="xhigh">Bardzo wysoka</option><option value="medium">Szybki podgląd</option></select></div>
+ </div></div>
+ <div class="section"><h2>03 · Generowanie</h2><button class="primary" id="generate" style="width:100%">✦ GENERUJ PRZYMIARKĘ AI</button><div class="status" id="status" aria-live="polite"></div><p class="notice">Wymaga klucza OpenAI API skonfigurowanego na serwerze. Klucz nie jest widoczny w przeglądarce.</p></div>
+</section>
+<aside class="panel"><h2>04 · Wynik przymiarki</h2><div class="placeholder" id="empty">Tutaj pojawi się wygenerowana stylizacja.<br>Dodaj zdjęcie i uruchom generowanie.</div><img id="result" class="result" alt="Wygenerowana przymiarka"><div class="actions"><button id="download" class="primary" disabled>Pobierz PNG</button><button id="new" class="secondary">Nowy projekt</button></div><p class="small" id="model"></p></aside>
+</main><footer>AI Virtual Fitting Room · Obrazy są przetwarzane przez skonfigurowane API AI.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const fields=['collection','cut','color','material','neck','sleeves','fit','length','view','background','quality'];
+let resultUrl=null;
+$('photo').addEventListener('change',()=>{const f=$('photo').files[0];if(!f)return;if(!f.type.startsWith('image/'))return;const u=URL.createObjectURL(f);$('preview').src=u;$('preview').style.display='block';$('dropText').style.display='none';$('status').textContent=`Wybrano: ${f.name}`;});
+$('generate').addEventListener('click',async()=>{
+ const file=$('photo').files[0];if(!file){$('status').textContent='Najpierw dodaj zdjęcie referencyjne.';return;}
+ const data=new FormData();data.append('image',file);fields.forEach(k=>data.append(k,$(k).value));
+ $('generate').disabled=true;$('generate').textContent='GENEROWANIE…';$('status').textContent='Silnik AI przetwarza zdjęcie. To może potrwać kilkadziesiąt sekund.';
+ try{
+  const response=await fetch('/api/edit',{method:'POST',body:data});
+  const payload=await response.json();if(!response.ok)throw new Error(payload.error||'Błąd generowania.');
+  resultUrl=payload.image;$('result').src=resultUrl;$('result').style.display='block';$('empty').style.display='none';$('download').disabled=false;$('model').textContent=`Silnik: ${payload.model}`;$('status').textContent='Gotowe! Możesz pobrać wynik lub zmienić parametry i wygenerować kolejną wersję.';
+ }catch(e){$('status').textContent=e.message;}finally{$('generate').disabled=false;$('generate').textContent='✦ GENERUJ PRZYMIARKĘ AI';}
+});
+$('download').addEventListener('click',()=>{if(!resultUrl)return;const a=document.createElement('a');a.href=resultUrl;a.download='ai-virtual-fitting-room.png';a.click();});
+$('new').addEventListener('click',()=>{$('photo').value='';$('preview').removeAttribute('src');$('preview').style.display='none';$('dropText').style.display='block';$('result').removeAttribute('src');$('result').style.display='none';$('empty').style.display='grid';$('download').disabled=true;resultUrl=null;$('status').textContent='Dodaj nowe zdjęcie, aby rozpocząć kolejny projekt.';});
+</script>
+</body></html>
